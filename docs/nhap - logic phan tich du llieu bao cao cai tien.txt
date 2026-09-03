@@ -1,0 +1,18 @@
+Sheet 'QĐ-CT' có
+STT	Mã ý tưởng	Tên người/đơn vị	Đơn vị chủ quản	Thành tích	Tiền thưởng	Ngày ký	Đọc giá trị tiền thưởng	Ngày lập	Mã QĐ	Tên file QĐ	Tình trạng	Nội dung gộp	Kết quả đánh giá	Huy hiệu Odoo	Gộp ND tạo bài Vinh danh	Tình trạng đăng bài	Nội dung bài vinh danh	Nội dung prompt	AI Lợi ích 8 tiêu chí	Ngày Ký thưởng	Ngày Đăng bài
+Sheet 'Data' có
+Mã ý tưởng	Hình trước	Hình sau	Họ và tên	Đơn vị	Ý tưởng	Thực trạng	Giải pháp	Lợi ích mang lại	Nguồn lực sử dụng	Mô tả cách tính	Cơ hội nhân rộng phát triển	Trạng thái	Tình trạng khen thưởng	Ngày gửi	Phòng ban triển khai	Ghi chú	Giá trị làm lợi (VND)	Tiền thưởng (VND)	Ngày duyệt khen thưởng	Phương thức tính thưởng	Action	50/20	"Tình trạng khen thưởng mới
+"		Trạng thái mới	Làm sạch nội dung - xóa dấu xuống dòng	Ý tưởng	Thực trạng	Giải pháp	Lợi ích mang lại	Nguồn lực sử dụng	Mô tả cách tính	Cơ hội nhân rộng phát triển	Trạng thái triển khai	Hạn định hoàn thành (dự kiến)	Trạng thái duy trì/mở rộng	Ghi chú lý do Dừng/Hủy	Phân loại lao động
+Sheet 'Nhan su' có
+STT	Tên	Chức vụ	Đơn vị
+
+Sheet 'Cải tiến đã khen thưởng mà TĐV chưa cập nhật' chứa thông tin các cải tiến mà ban giám đốc đã ký thưởng nhưng trưởng đơn vị chưa có hoạt động cập nhật trạng thái cho cải tiến.
+
+Sheet 'TDV Quan ly cai tien' chứa thông tin về số thao tác của các trưởng đơn vị thay đổi trạng thái cải tiến của đơn vị mình kèm thông tin thay đổi chi tiết cho các lần thao tác. Sheet chỉ mang ý nghĩa đếm số lần thao tác thay đổi của các trưởng đơn vị thể hiện mức độ quan tâm đến việc quản lý các hoạt động cải tiến của đơn vị mình. Cần kết hợp với thông tin ở Sheet 'Cải tiến đã khen thưởng mà TĐV chưa cập nhật' để đánh giá ví dụ như nếu ở sheet 'Cải tiến đã khen thưởng mà TĐV chưa cập nhật' có tồn tại cải tiến đã hoàn thành nhưng bên sheet 'TDV Quan ly cai tien' lại không ghi nhận thao taccs nào của trưởng đơn vị đó thì có thể kết luận là trưởng đơn vị đó không có hoạt động quản lý cải tiến của đơn vị. Bởi vì có những đơn vị rất ít cải tiến có sự thay đổi trạng thái nên trong sheet 'TDV Quan ly cai tien' sẽ không ghi nhận thao tác thay đổi nào
+
+Sheet 'KPI Manage' chứa thông tin về số cải tiến các đơn vị đăng ký trong năm và số cải tiến thực tế đã gửi lên. đây là dữ liệu để báo cáo về tình hình hoàn thành kpi cải tiến của các đơn vị
+
+Bổ sung logic sau:
+"Ý tưởng Hoàn thành: Phải có trạng thái là 'Hoàn thành' và có trị số tiền thưởng.
+Ý tưởng Tiềm năng: Có trạng thái khác với 'Không phù hợp', 'Lưu ý tưởng', 'Không thành công', 'Hoàn thành'"
+Lao động gián tiếp là lao động không có tên trong Sheet 'Nhan su'

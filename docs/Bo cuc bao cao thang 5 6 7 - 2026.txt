@@ -1,0 +1,111 @@
+Cảm ơn những đóng góp chỉ đạo rất sát sao của bạn! Tôi đã điều chỉnh và hoàn thiện lại **Bản Thiết Kế Bố Cục Slide (19 Slide)** theo đúng các yêu cầu sửa đổi của bạn:
+
+1. 🟢 **Tách riêng 3 slide Tổng quan kết quả** cho từng Tháng 5, Tháng 6, Tháng 7.
+2. 🟢 **Lược bỏ cột chi tiết Tháng 5, 6, 7** trong Bảng KPI 19 đơn vị (Chỉ giữ lại: *Đơn vị | KPI Đăng ký 2026 | Thực tế Lũy kế 7T | % Hoàn thành | Đánh giá*).
+3. 🟢 **Loại bỏ hoàn toàn Chủ đề Lực lượng nòng cốt (80/20)**.
+4. 🟢 **Bổ sung và làm sâu sắc riêng Slide Kế hoạch hành động cụ thể** bên cạnh Slide Bài học kinh nghiệm.
+
+---
+
+# 📐 BẢN BỐ CỤC ĐÃ ĐIỀU CHỈNH: BÁO CÁO CẢI TIẾN KAIZEN TỔNG HỢP 3 THÁNG (THÁNG 5, 6, 7/2026)
+*(Tổng cộng 19 Slide — Thiết kế Widescreen 16:9 chuyên nghiệp)*
+
+---
+
+### 🔴 CHỦ ĐỀ I: TỔNG QUAN & ĐIỀU CHỈNH CHÍNH SÁCH THƯỞNG (MODULE 1)
+
+* **Slide 1: Slide Tiêu Đề (Title Slide - Dark Navy Theme `#0F172A`)**
+  * Tiêu đề chính: *BÁO CÁO KẾT QUẢ HOẠT ĐỘNG CẢI TIẾN KAIZEN TỔNG HỢP 3 THÁNG (THÁNG 5 - THÁNG 7/2026)*
+  * Tiêu đề phụ: *Cập nhật Chính sách Thưởng mới, Tiến độ KPI 19 Đơn vị, Tình trạng Duy trì & Kế hoạch Hành động*.
+
+* **Slide 2: Mục Lục Báo Cáo (Agenda Slide)**
+  * Tổng quan 5 chủ đề nội dung chính.
+
+* **Slide 3: Điều Chỉnh Chính Sách Thưởng Cải Tiến (Áp Dụng Từ Tháng 5/2026)**
+  * **Cơ chế thưởng mới**: Tăng 13.33% giá trị điểm từ `15.000 VNĐ` ➔ `17.000 VNĐ/điểm`. Trần thưởng: `1.700.000 VNĐ/ý tưởng`.
+  * **Trọng số điểm**: Tăng trọng số *Chất lượng & Năng suất* (25đ), *Tiết kiệm* (15đ); giảm trọng số *An toàn* (10đ).
+  * **Chia thưởng 30/70**: Áp dụng khi có sự phối hợp hỗ trợ giữa các đơn vị.
+  * **Thưởng 50% Nhân rộng & AI**: Thưởng cho áp dụng giải pháp cũ sang lĩnh vực mới; Tích hợp Trợ lý AI.
+
+* **Slide 4: Tổng Quan Kết Quả Hoạt Động THÁNG 5/2026 (Dashboard Cards 12 ô chi tiết T5)** *(Theo yêu cầu)*
+  * Thẻ tổng số ý tưởng T5 (27 YT), Tổng giá trị làm lợi (34.82M), Trạng thái duyệt, Ý tưởng đã thưởng 50k & Kaizen.
+
+* **Slide 5: Tổng Quan Kết Quả Hoạt Động THÁNG 6/2026 (Dashboard Cards 12 ô chi tiết T6)** *(Theo yêu cầu)*
+  * Thẻ tổng số ý tưởng T6 (18 YT), Tổng giá trị làm lợi (21.93M), Trạng thái duyệt, Ý tưởng đã thưởng 50k & Kaizen.
+
+* **Slide 6: Tổng Quan Kết Quả Hoạt Động THÁNG 7/2026 (Dashboard Cards 12 ô chi tiết T7)** *(Theo yêu cầu)*
+  * Thẻ tổng số ý tưởng T7 (16 YT), Giá trị làm lợi, Trạng thái duyệt, Ý tưởng đã thưởng 50k & Kaizen.
+
+* **Slide 7: Bảng So Sánh Xu Hướng Tổng Hợp 3 Tháng (Tháng 5 vs. Tháng 6 vs. Tháng 7/2026)**
+  * Bảng tổng hợp biến động MoM 3 tháng về Số lượng ý tưởng, Giá trị làm lợi, Ngân sách thưởng chi trả và Tỷ lệ duyệt.
+
+---
+
+### 🟢 CHỦ ĐỀ II: XU HƯỚNG & TIẾN ĐỘ KPI 19 ĐƠN VỊ CÔNG TY (MODULE 2)
+
+* **Slide 8: Biểu Đồ Xu Hướng Ý Tưởng Năm 2026 (T1–T7) & Biến Động Lao Động Trực Tiếp vs. Gián Tiếp**
+  * Biểu đồ đường (Line Chart): Xu hướng ý tưởng T1–T7.
+  * Phân tích sụt giảm từ nhóm Lao động Trực tiếp sản xuất (từ 27 YT xuống 8 YT).
+
+* **Slide 9: Bảng Tiến Độ KPI Đăng Ký 2026 vs Thực Tế Lũy Kế 7T (Phần 1: Khối Phân Xưởng Sản Xuất)**
+  * *Cột số liệu*: `Đơn vị` | `KPI Cả Năm 2026` | `Thực tế Lũy kế 7T` | `% Hoàn thành KPI` | `Đánh giá Tiến độ`. *(Đã bỏ cột chi tiết T5, T6, T7)*.
+  * PX Nhiệt luyện, PX Hoàn thiện, PX Khuôn, PX Cơ điện, PX Đúc 1, PX Mẫu Xốp, Nhà máy DISA, PX GCCK...
+
+* **Slide 10: Bảng Tiến Độ KPI Đăng Ký 2026 vs Thực Tế Lũy Kế 7T (Phần 2: Khối Phòng Ban & Phụ Trợ)**
+  * *Đầy đủ các đơn vị còn lại*: Phòng QC, Phòng Thiết bị, Phòng Cải tiến, Phòng NC&CN, Phòng HCNS, Phòng KDQT, Phòng KTKT, Phòng Kế hoạch, Phòng Vật tư, Thư ký ISO... *(Đảm bảo 100% đủ 19 đơn vị)*.
+
+* **Slide 11: Biểu Đồ Phân Nhóm Tỷ Lệ Hoàn Thành KPI % Giữa Các Đơn Vị**
+  * 🏆 *Vượt/Đạt sớm*: Phòng QC (140%), P. KDQT (133.3%), PX Khuôn (100%).
+  * 📈 *Tiến độ Tốt/Khá*: PX Cơ điện (90%), PX Nhiệt luyện (77.5%), P. Thiết bị (49%)...
+  * 🚨 *Rất chậm*: Nhà máy DISA (17.3%), PX Hoàn thiện (4.0%).
+
+---
+
+### 🔵 CHỦ ĐỀ III: TÌNH TRẠNG FILE DUY TRÌ & GIÁM SÁT TĐV (MODULE 3)
+
+* **Slide 12: Báo Cáo Tình Trạng Cập Nhật File Duy Trì & Nhân Rộng Cải Tiến Của Các Đơn Vị**
+  * Thống kê hồ sơ duy trì cải tiến sau triển khai: 178 bài *Duy trì ổn định*, 16 bài *Nhân rộng*, 100 bài *Tạm dừng/Hủy bỏ*.
+  * Đánh giá mức độ tuân thủ lập và cập nhật file duy trì của Trưởng Đơn Vị (TĐV).
+
+* **Slide 13: Thống Kê Thao Tác Rà Soát Giám Sát Của TĐV Qua 3 Tháng (T5 - T6 - T7)**
+  * So sánh lượt thao tác của TĐV 19 đơn vị qua 3 tháng (Điểm sáng QC T6, Cơ điện T7 vs Đơn vị 0 lượt).
+  * Phân tích rủi ro 27 ý tưởng tồn đọng chưa đổi trạng thái khen thưởng.
+
+---
+
+### 🏆 CHỦ ĐỀ IV: VINH DANH TIÊU BIỂU TÁCH RIÊNG 3 THÁNG (MODULE 4)
+
+* **Slide 14: Vinh Danh Tập Thể & Cá Nhân Tiêu Biểu — THÁNG 5/2026**
+  * Top Tập thể xuất sắc T5 (Phòng QC - 12 YT, P. Thiết bị - 4 YT).
+  * Top Cá nhân xuất sắc T5 (Vũ Huy Đạt, Phạm Văn Sỹ, Đỗ Xuân Hội...).
+
+* **Slide 15: Vinh Danh Tập Thể & Cá Nhân Tiêu Biểu — THÁNG 6/2026**
+  * Top Tập thể xuất sắc T6 (Phòng Thiết bị - 5 YT, PX Nhiệt luyện - 4 YT).
+  * Top Cá nhân xuất sắc T6 (Lê Văn Anh, Nguyễn Tuấn Tú, Trần Đức Hải Phong...).
+
+* **Slide 16: Vinh Danh Tập Thể & Cá Nhân Tiêu Biểu — THÁNG 7/2026**
+  * Top Tập thể xuất sắc T7 (🏆 PX Cơ điện - Bứt phá 27 lượt TĐV, P. KDQT - 4 YT).
+  * Top Cá nhân xuất sắc T7 (Vũ Minh Tú - P. KDQT, Lê Thế Dân - P. QC).
+
+---
+
+### 🟨 CHỦ ĐỀ V: ĐÁNH GIÁ ĐẠT / CHƯA ĐẠT, BÀI HỌC KINH NGHIỆM & KẾ HOẠCH HÀNH ĐỘNG (MODULE 5)
+
+* **Slide 17: Đánh Giá Tổng Kết 3 Tháng: Nhận Xét Những Điểm Đạt & Điểm Chưa Đạt**
+  * 🟢 **Những điểm ĐẠT**: Chính sách thưởng mới (17k/điểm) thúc đẩy khối Gián tiếp; 3 đơn vị hoàn thành KPI năm sớm; TĐV Cơ điện & QC rà soát tích cực.
+  * 🔴 **Những điểm CHƯA ĐẠT**: Phong trào giảm về số lượng ở 2 tháng cuối; Khối Trực tiếp nguội lạnh; Chênh lệch lớn giữa các đơn vị (Hoàn thiện 4%, DISA 17.3%); 27 bài tồn đọng TĐV chưa cập nhật.
+
+* **Slide 18: Rút Ra Bài Học Kinh Nghiệm Quản Lý Hoạt Động Cải Tiến**
+  * 💡 *Bài học 1*: Gắn chỉ số giám sát TĐV vào thi đua tháng.
+  * 💡 *Bài học 2*: Can thiệp trực tiếp giải tỏa nút thắt kỹ thuật cho các đơn vị tiến độ chậm.
+  * 💡 *Bài học 3*: Chuẩn hóa quy trình nghiệm thu A3 và tính giá trị làm lợi thực tế.
+
+* **Slide 19: Kế Hoạch Hành Động Trọng Tâm Chi Tiết Tháo Gỡ Nút Thắt (Dark Navy Theme `#0F172A`)** *(Mới mở rộng bổ sung theo yêu cầu)*
+  * 🚀 **1. Siết chặt rà soát TĐV**: Yêu cầu TĐV P. Thiết bị, PX Nhiệt luyện, PX Hoàn thiện xử lý dứt điểm 27 ý tưởng tồn đọng.
+  * 🚀 **2. Kích hoạt lại Lao động Trực tiếp**: Phát động chương trình thi đua ngắn hạn có thưởng nóng tại phân xưởng trong Quý 3.
+  * 🚀 **3. Hỗ trợ nhóm 0% & Tiến độ chậm**: Tổ Cải tiến làm việc trực tiếp tháo gỡ khó khăn cho DISA (13.5%), PX Hoàn thiện (4.0%) và 4 phòng ban chưa có ý tưởng.
+  * 🚀 **4. Đẩy mạnh chuyển đổi số & AI**: Hướng dẫn TĐV chuẩn hóa hồ sơ duy trì, tính toán giá trị làm lợi thực tế và áp dụng Trợ lý AI viết bài.
+
+---
+
+Bạn kiểm tra lại bản bố cục 19 slide này giúp tôi. Nếu bạn đã **hoàn toàn đồng ý với bố cục này**, tôi sẽ lập tức bắt đầu **BƯỚC 2: Trích xuất & Phân tích bảng số liệu chi tiết cho từng slide** để trình bạn kiểm tra đối soát số liệu trước khi xuất file báo cáo!

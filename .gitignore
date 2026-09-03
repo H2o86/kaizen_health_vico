@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Workspace / IDE
+.gemini/
+desktop.ini
+.DS_Store
+
+# Temporary & Output Files
+scratch/
+cache/downloaded_gsheet.xlsx
+reports/*.pptx
+reports/*.pdf
