@@ -39,7 +39,7 @@ def get_financial_kpi_targets():
     p_info = get_unit_personnel_data()
     return p_info.get("kpi_2026_financial_target", {})
 
-def get_kpi_targets(mode="334"):
+def get_kpi_targets(mode="334", use_redistributed=True):
     """Return 2026 KPI targets for Kaizen units ('334' 1-idea-per-person default, '352' baseline, or 'legacy')."""
     p_info = get_unit_personnel_data()
     mode_str = str(mode).lower()
