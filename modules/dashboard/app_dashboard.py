@@ -616,7 +616,7 @@ else:
                 "Quân số (người)": hc,
                 "KPI Ý tưởng 2026": target_curr,
                 "Lũy kế Ý tưởng Đạt": actual_kpi,
-                "% Đạt KPI Ý tưởng": round(pct, 1),
+                "% Hoàn thành KPI": round(pct, 1),
                 "Ý tưởng / Nhân sự": per_capita,
                 "Phân Nhóm Progress": group
             })
