@@ -1,0 +1,64 @@
+name: Update VICO Kaizen Race Data
+
+on:
+  schedule:
+    # Tự động đồng bộ mỗi 15 phút từ Google Sheets -> docs/race_data.json (~32 KB)
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-race-data
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build compact docs/race_data.json
+        env:
+          GSHEET_CSV_URL: ${{ secrets.GSHEET_CSV_URL }}
+        run: |
+          if [ -z "$GSHEET_CSV_URL" ]; then
+            echo "ERROR: Repository secret GSHEET_CSV_URL is not configured." >&2
+            exit 1
+          fi
+          python scripts/build_race_data.py
+
+      - name: Commit and push only if data changed
+        run: |
+          # Ignore updated_at / updated_label timestamp-only changes by comparing ideas payload
+          python - << 'PY'
+          import json, subprocess, sys
+          try:
+              prev_raw = subprocess.check_output(['git', 'show', 'HEAD:docs/race_data.json'], text=True)
+              prev = json.loads(prev_raw)
+          except Exception:
+              prev = None
+          curr = json.loads(open('docs/race_data.json', encoding='utf-8').read())
+          if prev and prev.get('ideas') == curr.get('ideas') and prev.get('units') == curr.get('units'):
+              print('NO_DATA_CHANGE')
+              sys.exit(0)
+          print('DATA_CHANGED')
+          sys.exit(2)
+          PY
+          STATUS=$?
+          if [ "$STATUS" -eq 0 ]; then
+            echo "No changes in ideas/units — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/race_data.json
+          git commit -m "chore(race): auto-sync race_data.json [skip ci]"
+          git push

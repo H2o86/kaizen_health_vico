@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đường đua Cải tiến VICO — Bảng xếp hạng trực tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --red-dark: #7F1D1D;
+      --red: #B91C1C;
+      --gold: #D97706;
+      --gold-soft: #FEF3C7;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --indigo: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --rose: #DC2626;
+      --rose-soft: #FEF2F2;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(125deg, #5C0B0B 0%, #8E1111 52%, #B91C1C 100%);
+      color: #FFFFFF;
+      padding: 18px 20px 22px;
+      border-bottom: 3px solid #F59E0B;
+      box-shadow: 0 6px 24px rgba(127, 29, 29, 0.25);
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #F59E0B, #FDE047);
+      color: #7F1D1D; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: #FDE68A; font-weight: 500; margin-top: 2px; }
+
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(253, 224, 71, 0.4);
+      font-size: 12px; font-weight: 600; color: #FEF3C7;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34D399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12); color: #FFFFFF;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.24); }
+    .btn-gold {
+      background: #F59E0B; border-color: #FCD34D; color: #450A0A;
+    }
+    .btn-gold:hover { background: #FBBF24; }
+
+    /* Period Tabs Row */
+    .controls-bar {
+      margin-top: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .period-tabs {
+      display: inline-flex; background: rgba(0,0,0,0.25); padding: 4px; border-radius: 12px; gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: #FDE68A;
+      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab-btn .tab-cnt {
+      background: rgba(255,255,255,0.16); color: #FFFBEB;
+      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .tab-btn.active {
+      background: #FFFFFF; color: #7F1D1D; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .tab-btn.active .tab-cnt { background: #FEF3C7; color: #B45309; }
+
+    .sub-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .period-select {
+      background: #FFFFFF; color: var(--ink); border: none; border-radius: 10px;
+      padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .countdown-box {
+      padding: 7px 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.35); border: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px; color: #FEF3C7; font-weight: 600;
+    }
+
+    /* Main Content */
+    .main { padding: 18px 20px 36px; }
+    .podium-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px;
+    }
+    .podium-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid #FDE68A; padding: 16px 18px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+      position: relative; overflow: hidden;
+    }
+    .podium-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #D97706, #F59E0B, #FCD34D);
+    }
+    .podium-card.ind::before {
+      background: linear-gradient(90deg, #4338CA, #6366F1, #38BDF8);
+    }
+    .podium-card.ind { border-color: #C7D2FE; }
+    .podium-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .pill-gold { background: var(--gold-soft); color: #92400E; }
+    .pill-emerald { background: var(--emerald-soft); color: #065F46; }
+    .pill-indigo { background: var(--indigo-soft); color: #3730A3; }
+    .pill-rose { background: var(--rose-soft); color: #B91C1C; }
+    .pill-slate { background: #F1F5F9; color: #334155; }
+
+    .podium-winner { font-size: 23px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+    .podium-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-mini {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; text-align: center;
+    }
+    .stat-mini-val { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .stat-mini-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .podium-foot { font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+
+    /* Interactive What-If Simulator */
+    .sim-card {
+      background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 60%, #ECFDF5 100%);
+      border: 1.5px solid #C7D2FE; border-radius: var(--radius);
+      padding: 15px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .sim-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;
+    }
+    .sim-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sim-label { font-size: 12px; font-weight: 800; color: #3730A3; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sim-select {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #A5B4FC;
+      background: #FFFFFF; font-size: 13px; font-weight: 700; color: var(--ink); min-width: 230px;
+    }
+    .sim-extra {
+      padding: 7px 10px; border-radius: 10px; border: 1.5px solid #A5B4FC;
+      background: #FFFFFF; font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    .sim-result {
+      flex: 1; min-width: 280px;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 11px;
+      padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .sim-big { font-size: 20px; font-weight: 900; color: var(--indigo); }
+
+    /* Main 2-Column Leaderboards */
+    .boards-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start;
+    }
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: #FAFBFD;
+    }
+    .card-title { font-size: 14px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .chip-btn {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--ink-2); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn.active { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+    .search-input {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid #CBD5E1;
+      font-size: 12px; width: 170px; outline: none;
+    }
+    .search-input:focus { border-color: var(--indigo); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; padding: 9px 10px; background: #F8FAFC;
+      color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; border-bottom: 1.5px solid var(--border); white-space: nowrap;
+    }
+    td {
+      padding: 9px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle;
+    }
+    tbody tr { transition: background 0.12s; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: #F8FAFC; }
+    tbody tr.row-leader { background: #ECFDF5; }
+    tbody tr.row-leader:hover { background: #D1FAE5; }
+    tbody tr.row-hot { background: #FFFBEB; }
+    tbody tr.row-selected { outline: 2px solid #4338CA; outline-offset: -2px; background: #EEF2FF; }
+
+    .rank-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 7px; font-weight: 800; font-size: 11.5px;
+      background: #F1F5F9; color: var(--ink-2);
+    }
+    .rank-1 { background: #F59E0B; color: #FFFFFF; }
+    .rank-2 { background: #94A3B8; color: #FFFFFF; }
+    .rank-3 { background: #D97706; color: #FFFFFF; opacity: 0.85; }
+
+    .bar-track {
+      width: 100%; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin-top: 4px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .card-foot {
+      padding: 10px 16px; border-top: 1px solid var(--border); background: #FAFBFD;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted);
+    }
+    .link-btn {
+      background: none; border: none; color: var(--indigo); font-weight: 700;
+      font-size: 12px; cursor: pointer; text-decoration: underline;
+    }
+
+    /* Footer rules */
+    .rules-foot {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px 16px; font-size: 12px; color: var(--ink-2);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    /* Error / loading state */
+    .status-banner {
+      padding: 14px 16px; border-radius: 12px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 600; display: none;
+    }
+    .status-banner.err { display: block; background: var(--rose-soft); color: #991B1B; border: 1px solid #FECACA; }
+
+    /* TV Mode */
+    body.tv-mode .sim-card, body.tv-mode .rules-foot { display: none; }
+    body.tv-mode .container { max-width: 1600px; }
+    body.tv-mode .podium-winner { font-size: 28px; }
+    body.tv-mode table { font-size: 14px; }
+    body.tv-mode td { padding: 10px 12px; }
+
+    /* Mobile Responsive */
+    @media (max-width: 980px) {
+      .podium-grid, .boards-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 14px 14px 16px; }
+      .main { padding: 14px 12px 28px; }
+      .brand-title { font-size: 17px; }
+      .podium-winner { font-size: 19px; }
+      .stat-mini-val { font-size: 17px; }
+      .sim-select { width: 100%; min-width: 0; }
+      .search-input { width: 100%; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-badge">VICO</div>
+          <div>
+            <div class="brand-title">ĐƯỜNG ĐUA CẢI TIẾN VICO — LIVE</div>
+            <div class="brand-sub">Công ty TNHH Đúc Thắng Lợi · Xếp hạng Tập thể &amp; Cá nhân theo Quy định CT.QĐ.01</div>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span class="live-pill">
+            <span class="live-dot"></span>
+            <span id="updatedLabel">Đang tải dữ liệu...</span>
+          </span>
+          <button class="btn" id="refreshBtn" onclick="loadData(true)">↻ Làm mới</button>
+          <button class="btn btn-gold" id="tvBtn" onclick="toggleTvMode()">📺 Chế độ TV</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="period-tabs" id="periodTabs">
+          <button class="tab-btn" data-mode="month">Đường đua Tháng <span class="tab-cnt num" id="cntMonth">–</span></button>
+          <button class="tab-btn active" data-mode="quarter">Đường đua Quý <span class="tab-cnt num" id="cntQuarter">–</span></button>
+          <button class="tab-btn" data-mode="year">Đường đua Cả năm <span class="tab-cnt num" id="cntYear">–</span></button>
+        </div>
+
+        <div class="sub-controls">
+          <select class="period-select" id="periodSelect" aria-label="Chọn kỳ thống kê"></select>
+          <div class="countdown-box num" id="countdownBox">Hạn chót TĐV: –</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="status-banner" id="statusBanner"></div>
+
+      <!-- Hero Podiums -->
+      <section class="podium-grid">
+        <div class="podium-card" id="unitPodium">
+          <div class="podium-head">
+            <span class="pill pill-gold" id="unitPodiumTag">🏆 ĐANG DẪN ĐẦU TẬP THỂ</span>
+            <span class="pill pill-emerald num" id="unitPrizePill">Thưởng: –</span>
+          </div>
+          <div class="podium-winner" id="unitWinnerName">Đang tải...</div>
+          <div class="podium-stats">
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--gold);" id="unitWinnerScore">–</div>
+              <div class="stat-mini-lbl">Điểm CT.QĐ.01</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--indigo);" id="unitWinnerKpi">–</div>
+              <div class="stat-mini-lbl">Bài đạt KPI / Quân số</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--emerald);" id="unitWinnerGap">–</div>
+              <div class="stat-mini-lbl" id="unitWinnerGapLbl">Hạng 2 bám sát</div>
+            </div>
+          </div>
+          <div class="podium-foot" id="unitPodiumFoot">–</div>
+        </div>
+
+        <div class="podium-card ind" id="indPodium">
+          <div class="podium-head">
+            <span class="pill pill-indigo" id="indPodiumTag">🥇 ĐANG DẪN ĐẦU CÁ NHÂN</span>
+            <span class="pill pill-emerald num" id="indPrizePill">Thưởng: –</span>
+          </div>
+          <div class="podium-winner" id="indWinnerName">Đang tải...</div>
+          <div class="podium-stats">
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--indigo);" id="indWinnerKpi">–</div>
+              <div class="stat-mini-lbl">Ý tưởng đạt KPI</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--emerald);" id="indWinnerCount">–</div>
+              <div class="stat-mini-lbl">Số người TOP 1</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-val num" style="color:var(--gold);" id="indWinnerGap">–</div>
+              <div class="stat-mini-lbl" id="indWinnerGapLbl">Khoảng cách kế tiếp</div>
+            </div>
+          </div>
+          <div class="podium-foot" id="indPodiumFoot">–</div>
+        </div>
+      </section>
+
+      <!-- Interactive What-if Simulator -->
+      <section class="sim-card">
+        <div class="sim-row">
+          <div class="sim-inputs">
+            <span class="sim-label">🎯 Tính nhanh khoảng cách vượt TOP 1:</span>
+            <select class="sim-select" id="simUnitSelect" aria-label="Chọn đơn vị của bạn"></select>
+            <label style="font-size:12px; font-weight:600; color:var(--ink-2); display:inline-flex; align-items:center; gap:6px;">
+              Nếu TOP 1 nộp thêm
+              <select class="sim-extra" id="simLeaderExtra">
+                <option value="0">0 bài (giữ nguyên)</option>
+                <option value="2">+2 bài</option>
+                <option value="5">+5 bài</option>
+                <option value="10">+10 bài</option>
+                <option value="15">+15 bài</option>
+              </select>
+            </label>
+          </div>
+          <div class="sim-result" id="simResult">–</div>
+        </div>
+      </section>
+
+      <!-- Two Leaderboards -->
+      <section class="boards-grid">
+        <!-- Unit Leaderboard -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">
+              <span>🏢 ĐƯỜNG ĐUA TẬP THỂ (18 ĐƠN VỊ)</span>
+              <span class="pill pill-slate num" id="unitTotalKpiPill">0 bài KPI</span>
+            </div>
+            <div class="filter-bar">
+              <button class="chip-btn active" data-cat="all">Tất cả</button>
+              <button class="chip-btn" data-cat="Gián tiếp">Gián tiếp</button>
+              <button class="chip-btn" data-cat="Trực tiếp">Trực tiếp</button>
+              <button class="chip-btn" id="unitSortBtn" title="Đổi cách sắp xếp">Sắp theo: Điểm ▼</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px; text-align:center;">#</th>
+                  <th>Đơn vị (bấm để mô phỏng)</th>
+                  <th style="text-align:center;">KPI / QS</th>
+                  <th class="hide-xs" style="text-align:center;">Hệ số</th>
+                  <th style="width:140px;">Điểm CT.QĐ.01</th>
+                  <th style="text-align:right;">Cần thêm để vượt*</th>
+                </tr>
+              </thead>
+              <tbody id="unitTableBody"></tbody>
+            </table>
+          </div>
+          <div class="card-foot">
+            <span>*Số bài đạt KPI tối thiểu cần thêm để điểm vượt TOP 1 hiện tại</span>
+            <span class="num" id="unitPeriodFoot">–</span>
+          </div>
+        </div>
+
+        <!-- Individual Leaderboard -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">
+              <span>🏃 ĐƯỜNG ĐUA CÁ NHÂN</span>
+              <span class="pill pill-slate num" id="indCountPill">0 cá nhân</span>
+            </div>
+            <div class="filter-bar">
+              <input class="search-input" id="indSearch" type="search" placeholder="Tìm họ tên hoặc đơn vị..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px; text-align:center;">#</th>
+                  <th>Họ và tên · Đơn vị</th>
+                  <th style="text-align:center;">Bài KPI</th>
+                  <th style="text-align:right;">Tới TOP 1</th>
+                </tr>
+              </thead>
+              <tbody id="indTableBody"></tbody>
+            </table>
+          </div>
+          <div class="card-foot">
+            <span id="indFootInfo">Hiển thị Top 15</span>
+            <button class="link-btn" id="toggleAllIndBtn" onclick="toggleShowAllInd()">Xem tất cả</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rules Footer -->
+      <footer class="rules-foot">
+        <div>
+          <strong>Quy định CT.QĐ.01 (hiệu lực 05/11/2026):</strong>
+          Điểm Tập thể = <code>(Bài đạt KPI / Quân số) × Hệ số quy mô</code>
+          · Hệ số 8 bậc: <code>1→0,3 | 2–3→0,4 | 4–5→0,5 | 6–10→0,6 | 11–20→0,7 | 21–30→0,8 | 31–40→0,9 | &gt;40→1,0</code>
+          · Bài đạt KPI: mọi ý tưởng có trạng thái khác <code>Không phù hợp</code>.
+        </div>
+        <div>
+          <strong>Đồng hạng Cá nhân:</strong> Không dùng tie-breaker; nhiều cá nhân cùng số bài cao nhất đều đạt TOP 1, thưởng chia đều (tối thiểu 200k/400k/800k).
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const PRIZES = {
+      month:   { unit: 1000000, ind: 500000,  indMin: 200000, label: 'Tháng' },
+      quarter: { unit: 2000000, ind: 1000000, indMin: 400000, label: 'Quý' },
+      year:    { unit: 4000000, ind: 2000000, indMin: 800000, label: 'Năm' }
+    };
+
+    const state = {
+      raw: null,
+      mode: 'quarter', // 'month' | 'quarter' | 'year'
+      selectedKey: '',
+      catFilter: 'all',
+      unitSort: 'score', // 'score' | 'need'
+      simUnitName: 'Phòng Kế hoạch',
+      simLeaderExtra: 0,
+      showAllInd: false,
+      indQuery: ''
+    };
+
+    const fmtNum = (n, dec = 0) => {
+      if (dec === 0) return Math.round(n).toLocaleString('vi-VN');
+      return Number(n).toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    };
+    const fmtVnd = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ';
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function getAvailablePeriods(ideas) {
+      const months = new Set();
+      const quarters = new Set();
+      const years = new Set();
+      ideas.forEach(it => {
+        const d = it[0]; // YYYY-MM-DD
+        if (!d || d.length < 7) return;
+        const y = d.slice(0, 4);
+        const m = Number(d.slice(5, 7));
+        const q = Math.ceil(m / 3);
+        months.add(`${y}-${String(m).padStart(2, '0')}`);
+        quarters.add(`${y}-Q${q}`);
+        years.add(y);
+      });
+      return {
+        month: Array.from(months).sort().reverse(),
+        quarter: Array.from(quarters).sort().reverse(),
+        year: Array.from(years).sort().reverse()
+      };
+    }
+
+    function periodLabel(mode, key) {
+      if (mode === 'month') {
+        const [y, m] = key.split('-');
+        return `Tháng ${Number(m)}/${y}`;
+      }
+      if (mode === 'quarter') {
+        const [y, q] = key.split('-Q');
+        const rom = ['', 'I', 'II', 'III', 'IV'][Number(q)] || q;
+        return `Quý ${rom}/${y}`;
+      }
+      return `Cả năm ${key}`;
+    }
+
+    function filterIdeas(ideas, mode, key) {
+      return ideas.filter(it => {
+        const d = it[0];
+        if (!d) return false;
+        if (mode === 'month') return d.slice(0, 7) === key;
+        if (mode === 'quarter') {
+          const [y, q] = key.split('-Q');
+          const m = Number(d.slice(5, 7));
+          return d.slice(0, 4) === y && Math.ceil(m / 3) === Number(q);
+        }
+        return d.slice(0, 4) === key;
+      });
+    }
+
+    function needToBeatScore(kpi, hc, sf, targetScore) {
+      const curScore = (kpi / hc) * sf;
+      if (curScore > targetScore + 1e-12) return 0;
+      let reqTotal = Math.floor((targetScore * hc) / sf + 1e-12) + 1;
+      let delta = Math.max(1, reqTotal - kpi);
+      while (((kpi + delta) / hc) * sf <= targetScore + 1e-12) delta++;
+      return delta;
+    }
+
+    function computeStandings() {
+      const { units, ideas } = state.raw;
+      const periodIdeas = filterIdeas(ideas, state.mode, state.selectedKey);
+      const kpiIdeas = periodIdeas.filter(it => it[3] === 1);
+
+      // Units aggregation
+      const uCounts = new Array(units.length).fill(0);
+      kpiIdeas.forEach(it => { if (it[1] >= 0 && it[1] < units.length) uCounts[it[1]]++; });
+
+      const unitRows = units.map((u, idx) => {
+        const kpi = uCounts[idx];
+        const score = (kpi / u.hc) * u.sf;
+        return { ...u, idx, kpi, score };
+      }).sort((a, b) => (b.score - a.score) || (b.kpi - a.kpi) || a.name.localeCompare(b.name, 'vi'));
+
+      const topUnitScore = unitRows.length ? unitRows[0].score : 0;
+      let curRank = 0, prevScore = -1;
+      unitRows.forEach((r, i) => {
+        if (Math.abs(r.score - prevScore) > 1e-12) { curRank = i + 1; prevScore = r.score; }
+        r.rank = curRank;
+        r.isLeader = r.score > 0 && Math.abs(r.score - topUnitScore) <= 1e-12;
+        r.needBeat = r.isLeader ? 0 : needToBeatScore(r.kpi, r.hc, r.sf, topUnitScore);
+      });
+
+      // Individuals aggregation
+      const indMap = new Map();
+      kpiIdeas.forEach(it => {
+        const author = it[2];
+        if (!author) return;
+        const unitName = units[it[1]] ? units[it[1]].name : '';
+        if (!indMap.has(author)) indMap.set(author, { author, kpi: 0, unitCounts: {} });
+        const rec = indMap.get(author);
+        rec.kpi++;
+        rec.unitCounts[unitName] = (rec.unitCounts[unitName] || 0) + 1;
+      });
+
+      const indRows = Array.from(indMap.values()).map(rec => {
+        const topU = Object.entries(rec.unitCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+        return { author: rec.author, unit: topU, kpi: rec.kpi };
+      }).sort((a, b) => (b.kpi - a.kpi) || a.author.localeCompare(b.author, 'vi'));
+
+      const topIndKpi = indRows.length ? indRows[0].kpi : 0;
+      let iRank = 0, prevKpi = -1;
+      indRows.forEach((r, i) => {
+        if (r.kpi !== prevKpi) { iRank = i + 1; prevKpi = r.kpi; }
+        r.rank = iRank;
+        r.isLeader = r.kpi > 0 && r.kpi === topIndKpi;
+        r.needTie = Math.max(0, topIndKpi - r.kpi);
+        r.needBeat = Math.max(0, topIndKpi + 1 - r.kpi);
+      });
+
+      return { periodIdeas, kpiIdeas, unitRows, indRows, topUnitScore, topIndKpi };
+    }
+
+    function renderPeriodSelect() {
+      const periods = getAvailablePeriods(state.raw.ideas);
+      const list = periods[state.mode];
+      const sel = document.getElementById('periodSelect');
+      sel.innerHTML = '';
+      list.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = periodLabel(state.mode, k);
+        sel.appendChild(opt);
+      });
+      if (!list.includes(state.selectedKey)) state.selectedKey = list[0] || '';
+      sel.value = state.selectedKey;
+
+      // Update badge counts on the 3 tabs using latest available period of each mode
+      ['month', 'quarter', 'year'].forEach(m => {
+        const latestKey = periods[m][0];
+        const cnt = latestKey ? filterIdeas(state.raw.ideas, m, latestKey).filter(x => x[3] === 1).length : 0;
+        const elId = m === 'month' ? 'cntMonth' : (m === 'quarter' ? 'cntQuarter' : 'cntYear');
+        document.getElementById(elId).textContent = `${cnt} KPI`;
+      });
+    }
+
+    function renderSimUnitDropdown(unitRows) {
+      const sel = document.getElementById('simUnitSelect');
+      const existing = sel.options.length;
+      if (!existing) {
+        unitRows.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u.name;
+          opt.textContent = `${u.name} (${u.hc} NS · HS ${fmtNum(u.sf, 1)})`;
+          sel.appendChild(opt);
+        });
+      }
+      if (!unitRows.some(u => u.name === state.simUnitName)) {
+        state.simUnitName = unitRows[1]?.name || unitRows[0]?.name || '';
+      }
+      sel.value = state.simUnitName;
+    }
+
+    function renderSimulator(unitRows) {
+      const leader = unitRows[0];
+      const target = unitRows.find(u => u.name === state.simUnitName) || unitRows[1] || leader;
+      if (!leader || !target) return;
+
+      const extra = Number(state.simLeaderExtra) || 0;
+      const leaderProjScore = ((leader.kpi + extra) / leader.hc) * leader.sf;
+      const box = document.getElementById('simResult');
+
+      if (target.name === leader.name) {
+        const second = unitRows[1];
+        const secondNeed = second ? needToBeatScore(second.kpi, second.hc, second.sf, leaderProjScore) : 0;
+        box.innerHTML = `
+          <div>
+            <div style="font-size:12px; color:var(--muted); font-weight:600;">${esc(target.name)} đang giữ <strong style="color:var(--emerald);">TOP 1</strong> (${fmtNum(target.score, 4)}đ)</div>
+            <div style="font-size:12.5px; color:var(--ink-2); margin-top:2px;">
+              ${extra > 0 ? `Nếu nộp thêm <strong>+${extra} bài</strong> → điểm tăng lên <strong>${fmtNum(leaderProjScore, 4)}đ</strong>.` : `Đang dẫn đầu bảng với <strong>${target.kpi} bài đạt KPI</strong>.`}
+              ${second ? ` Hạng 2 (${esc(second.name)}) cần thêm <strong>+${secondNeed} bài</strong> để vượt.` : ''}
+            </div>
+          </div>
+          <span class="pill pill-emerald" style="font-size:12px; padding:6px 12px;">🏆 ĐANG DẪN ĐẦU</span>
+        `;
+        return;
+      }
+
+      const need = needToBeatScore(target.kpi, target.hc, target.sf, leaderProjScore);
+      const newScore = ((target.kpi + need) / target.hc) * target.sf;
+      box.innerHTML = `
+        <div>
+          <div style="font-size:12px; color:var(--muted); font-weight:600;">
+            <strong>${esc(target.name)}</strong> · Hạng <strong>#${target.rank}</strong> · Hiện có <strong>${target.kpi} bài</strong> (${fmtNum(target.score, 4)}đ)
+          </div>
+          <div style="font-size:12px; color:var(--ink-2); margin-top:2px;">
+            Mốc cần vượt (${esc(leader.name)}${extra > 0 ? ` +${extra} bài` : ''}): <strong>${fmtNum(leaderProjScore, 4)}đ</strong> → Đạt ${target.kpi + need} bài sẽ lên <strong>${fmtNum(newScore, 4)}đ</strong>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="sim-big num">+${need} bài KPI</div>
+          <div style="font-size:11px; color:var(--muted); font-weight:600;">để vươn lên TOP 1</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      if (!state.raw) return;
+      const { kpiIdeas, unitRows, indRows, topUnitScore, topIndKpi } = computeStandings();
+      const prize = PRIZES[state.mode];
+      const pName = periodLabel(state.mode, state.selectedKey);
+
+      // Podium 1: Units
+      const uLeaders = unitRows.filter(u => u.isLeader);
+      const uSecond = unitRows.find(u => !u.isLeader);
+      document.getElementById('unitPodiumTag').textContent = `🏆 DẪN ĐẦU TẬP THỂ · ${pName.toUpperCase()}`;
+      document.getElementById('unitPrizePill').textContent = `Thưởng ${prize.label}: ${fmtVnd(prize.unit)}`;
+      if (uLeaders.length) {
+        const u0 = uLeaders[0];
+        document.getElementById('unitWinnerName').textContent = uLeaders.map(u => u.name).join(' & ');
+        document.getElementById('unitWinnerScore').textContent = fmtNum(u0.score, 4);
+        document.getElementById('unitWinnerKpi').textContent = `${u0.kpi} / ${u0.hc} NS`;
+        document.getElementById('unitWinnerGap').textContent = uSecond ? `+${uSecond.needBeat} bài` : '–';
+        document.getElementById('unitWinnerGapLbl').textContent = uSecond ? `${uSecond.name} cần để vượt` : 'Chưa có đối thủ';
+        document.getElementById('unitPodiumFoot').innerHTML = `
+          <span>Công thức: <strong>(${u0.kpi} / ${u0.hc}) × ${fmtNum(u0.sf, 1)} = ${fmtNum(u0.score, 4)}đ</strong></span>
+          <span>${uSecond ? `Hạng 2: <strong>${esc(uSecond.name)}</strong> (${fmtNum(uSecond.score, 4)}đ)` : ''}</span>
+        `;
+      } else {
+        document.getElementById('unitWinnerName').textContent = 'Chưa có dữ liệu kỳ này';
+      }
+
+      // Podium 2: Individuals (with Co-ranking per CT.QĐ.01)
+      const iLeaders = indRows.filter(r => r.isLeader);
+      const iNext = indRows.find(r => !r.isLeader);
+      document.getElementById('indPodiumTag').textContent = iLeaders.length > 1
+        ? `🥇 ĐỒNG HẠNG TOP 1 CÁ NHÂN (${iLeaders.length} NGƯỜI) · ${pName.toUpperCase()}`
+        : `🥇 DẪN ĐẦU CÁ NHÂN · ${pName.toUpperCase()}`;
+      if (iLeaders.length) {
+        const share = Math.max(prize.ind / iLeaders.length, prize.indMin);
+        document.getElementById('indPrizePill').textContent = iLeaders.length > 1
+          ? `Chia đều: ${fmtVnd(share)} / người`
+          : `Thưởng ${prize.label}: ${fmtVnd(prize.ind)}`;
+        document.getElementById('indWinnerName').textContent = iLeaders.map(r => r.author).join(' · ');
+        document.getElementById('indWinnerKpi').textContent = `${topIndKpi} bài`;
+        document.getElementById('indWinnerCount').textContent = `${iLeaders.length} người`;
+        const gap = iNext ? (topIndKpi - iNext.kpi) : 0;
+        document.getElementById('indWinnerGap').textContent = iNext ? `+${gap} hòa / +${gap + 1} vượt` : '–';
+        document.getElementById('indWinnerGapLbl').textContent = iNext ? `${iNext.author} (${iNext.kpi} bài)` : '–';
+        document.getElementById('indPodiumFoot').innerHTML = `
+          <span>Đơn vị: <strong>${esc([...new Set(iLeaders.map(r => r.unit))].join(', '))}</strong></span>
+          <span>${iNext ? `Bám sát: <strong>${esc(iNext.author)}</strong> (${esc(iNext.unit)})` : ''}</span>
+        `;
+      } else {
+        document.getElementById('indWinnerName').textContent = 'Chưa có dữ liệu kỳ này';
+        document.getElementById('indPrizePill').textContent = `Thưởng ${prize.label}: ${fmtVnd(prize.ind)}`;
+      }
+
+      // Simulator
+      renderSimUnitDropdown(unitRows);
+      renderSimulator(unitRows);
+
+      // Unit Leaderboard
+      document.getElementById('unitTotalKpiPill').textContent = `${kpiIdeas.length} bài đạt KPI`;
+      document.getElementById('unitPeriodFoot').textContent = pName;
+      let displayUnits = unitRows.filter(u => state.catFilter === 'all' || u.cat === state.catFilter);
+      if (state.unitSort === 'need') {
+        displayUnits = [...displayUnits].sort((a, b) => a.needBeat - b.needBeat || b.score - a.score);
+      }
+      const uBody = document.getElementById('unitTableBody');
+      uBody.innerHTML = displayUnits.map(u => {
+        const pctBar = topUnitScore > 0 ? Math.min(100, (u.score / topUnitScore) * 100) : 0;
+        const barColor = u.isLeader ? '#059669' : (pctBar >= 60 ? '#4338CA' : (pctBar >= 30 ? '#F59E0B' : '#94A3B8'));
+        const rowCls = ['clickable'];
+        if (u.isLeader) rowCls.push('row-leader');
+        else if (u.needBeat <= 10 && topUnitScore > 0) rowCls.push('row-hot');
+        if (u.name === state.simUnitName) rowCls.push('row-selected');
+        const rankCls = u.rank === 1 ? 'rank-1' : (u.rank === 2 ? 'rank-2' : (u.rank === 3 ? 'rank-3' : ''));
+        const needHtml = u.isLeader
+          ? `<span class="pill pill-emerald">🏆 Đang TOP 1</span>`
+          : `<strong class="num" style="color:${u.needBeat <= 10 ? '#B45309' : 'var(--indigo)'};">+${u.needBeat} bài</strong>`;
+        return `
+          <tr class="${rowCls.join(' ')}" onclick="selectSimUnit('${esc(u.name)}')">
+            <td style="text-align:center;"><span class="rank-badge ${rankCls} num">${u.rank}</span></td>
+            <td>
+              <div style="font-weight:700; color:var(--ink);">${esc(u.name)}</div>
+              <div style="font-size:10.5px; color:var(--muted);">${u.cat}</div>
+            </td>
+            <td class="num" style="text-align:center;"><strong>${u.kpi}</strong> <span style="color:var(--muted);">/ ${u.hc}</span></td>
+            <td class="num hide-xs" style="text-align:center; color:var(--muted);">${fmtNum(u.sf, 1)}</td>
+            <td>
+              <div class="num" style="font-weight:800; color:${u.isLeader ? '#047857' : 'var(--ink)'};">${fmtNum(u.score, 4)}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pctBar.toFixed(1)}%; background:${barColor};"></div></div>
+            </td>
+            <td style="text-align:right; white-space:nowrap;">${needHtml}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Individual Leaderboard
+      const q = state.indQuery.trim().toLowerCase();
+      const filteredInd = q
+        ? indRows.filter(r => r.author.toLowerCase().includes(q) || r.unit.toLowerCase().includes(q))
+        : indRows;
+      const limit = (state.showAllInd || q) ? filteredInd.length : 15;
+      const sliceInd = filteredInd.slice(0, limit);
+
+      document.getElementById('indCountPill').textContent = `${indRows.length} cá nhân`;
+      document.getElementById('indFootInfo').textContent = q
+        ? `Tìm thấy ${filteredInd.length} cá nhân`
+        : `Đang hiển thị ${sliceInd.length} / ${indRows.length} cá nhân`;
+      const tBtn = document.getElementById('toggleAllIndBtn');
+      tBtn.style.display = (!q && indRows.length > 15) ? 'inline' : 'none';
+      tBtn.textContent = state.showAllInd ? 'Thu gọn Top 15' : `Xem tất cả (${indRows.length})`;
+
+      const iBody = document.getElementById('indTableBody');
+      if (!sliceInd.length) {
+        iBody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">Không có kết quả phù hợp</td></tr>`;
+      } else {
+        iBody.innerHTML = sliceInd.map(r => {
+          const rankCls = r.rank === 1 ? 'rank-1' : (r.rank === 2 ? 'rank-2' : (r.rank === 3 ? 'rank-3' : ''));
+          const rowCls = r.isLeader ? 'row-leader' : (r.needTie <= 3 && topIndKpi > 0 ? 'row-hot' : '');
+          const gapHtml = r.isLeader
+            ? `<span class="pill pill-emerald">🥇 TOP 1</span>`
+            : `<span class="num" style="font-weight:700; color:${r.needTie <= 2 ? '#B45309' : 'var(--indigo)'};">+${r.needTie} hòa · +${r.needBeat} vượt</span>`;
+          return `
+            <tr class="${rowCls}">
+              <td style="text-align:center;"><span class="rank-badge ${rankCls} num">${r.rank}</span></td>
+              <td>
+                <div style="font-weight:700; color:var(--ink);">${esc(r.author)}</div>
+                <div style="font-size:11px; color:var(--muted);">${esc(r.unit)}</div>
+              </td>
+              <td class="num" style="text-align:center; font-size:14px; font-weight:800; color:${r.isLeader ? '#047857' : 'var(--ink)'};">${r.kpi}</td>
+              <td style="text-align:right; white-space:nowrap;">${gapHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function selectSimUnit(name) {
+      state.simUnitName = name;
+      renderAll();
+    }
+
+    function toggleShowAllInd() {
+      state.showAllInd = !state.showAllInd;
+      renderAll();
+    }
+
+    function toggleTvMode() {
+      document.body.classList.toggle('tv-mode');
+      const on = document.body.classList.contains('tv-mode');
+      document.getElementById('tvBtn').textContent = on ? '✖ Thoát chế độ TV' : '📺 Chế độ TV';
+      if (on && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!on && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      // Next cutoff is 00:00 on the 6th of current month if day < 6, else 6th of next month
+      let targetYear = now.getFullYear();
+      let targetMonth = now.getMonth();
+      if (now.getDate() >= 6) targetMonth += 1;
+      const cutoff = new Date(targetYear, targetMonth, 6, 0, 0, 0);
+      const diffMs = Math.max(0, cutoff - now);
+      const days = Math.floor(diffMs / 86400000);
+      const hrs = Math.floor((diffMs % 86400000) / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      const dd = String(cutoff.getDate()).padStart(2, '0');
+      const mm = String(cutoff.getMonth() + 1).padStart(2, '0');
+      document.getElementById('countdownBox').textContent = `⏳ Hạn chốt ${dd}/${mm}: còn ${days} ngày ${hrs}h ${mins}p`;
+    }
+
+    async function loadData(manual = false) {
+      const btn = document.getElementById('refreshBtn');
+      const banner = document.getElementById('statusBanner');
+      if (manual) btn.textContent = '↻ Đang tải...';
+      try {
+        const res = await fetch(`./race_data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        state.raw = json;
+        banner.className = 'status-banner';
+        document.getElementById('updatedLabel').textContent = `Cập nhật: ${json.updated_label} (${json.total_ideas} bài)`;
+        renderPeriodSelect();
+        renderAll();
+      } catch (err) {
+        banner.className = 'status-banner err';
+        banner.textContent = `Không tải được race_data.json (${err.message}). Nếu đang mở trực tiếp file:// trên máy, hãy chạy server tĩnh cục bộ (python -m http.server -d docs 8080) hoặc mở qua GitHub Pages.`;
+      } finally {
+        btn.textContent = '↻ Làm mới';
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('#periodTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#periodTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        state.selectedKey = '';
+        state.showAllInd = false;
+        renderPeriodSelect();
+        renderAll();
+      });
+    });
+
+    document.getElementById('periodSelect').addEventListener('change', (e) => {
+      state.selectedKey = e.target.value;
+      state.showAllInd = false;
+      renderAll();
+    });
+
+    document.getElementById('simUnitSelect').addEventListener('change', (e) => {
+      state.simUnitName = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('simLeaderExtra').addEventListener('change', (e) => {
+      state.simLeaderExtra = Number(e.target.value) || 0;
+      renderAll();
+    });
+
+    document.querySelectorAll('.chip-btn[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip-btn[data-cat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.catFilter = btn.dataset.cat;
+        renderAll();
+      });
+    });
+
+    document.getElementById('unitSortBtn').addEventListener('click', () => {
+      state.unitSort = state.unitSort === 'score' ? 'need' : 'score';
+      document.getElementById('unitSortBtn').textContent = state.unitSort === 'score'
+        ? 'Sắp theo: Điểm ▼'
+        : 'Sắp theo: Gần vượt ▲';
+      renderAll();
+    });
+
+    document.getElementById('indSearch').addEventListener('input', (e) => {
+      state.indQuery = e.target.value;
+      renderAll();
+    });
+
+    // Init + auto-refresh every 5 minutes
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+    loadData(false);
+    setInterval(() => loadData(false), 300000);
+  </script>
+</body>
+</html>
