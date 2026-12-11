@@ -37,9 +37,8 @@ jobs:
 
       - name: Commit and push only if data changed
         run: |
-          # Ignore updated_at / updated_label timestamp-only changes by comparing ideas payload
-          python - << 'PY'
-          import json, subprocess, sys
+          CHANGED=$(python - << 'PY'
+          import json, subprocess
           try:
               prev_raw = subprocess.check_output(['git', 'show', 'HEAD:docs/race_data.json'], text=True)
               prev = json.loads(prev_raw)
@@ -47,13 +46,13 @@ jobs:
               prev = None
           curr = json.loads(open('docs/race_data.json', encoding='utf-8').read())
           if prev and prev.get('ideas') == curr.get('ideas') and prev.get('units') == curr.get('units'):
-              print('NO_DATA_CHANGE')
-              sys.exit(0)
-          print('DATA_CHANGED')
-          sys.exit(2)
+              print('false')
+          else:
+              print('true')
           PY
-          STATUS=$?
-          if [ "$STATUS" -eq 0 ]; then
+          )
+          echo "DATA_CHANGED=$CHANGED"
+          if [ "$CHANGED" != "true" ]; then
             echo "No changes in ideas/units — skipping commit."
             exit 0
           fi
